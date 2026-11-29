@@ -1220,7 +1220,8 @@ span.forum-react__btn {
 }
 
 .forum-overview__title,
-.forum-overview__people h3 {
+.forum-overview__people h3,
+.forum-recent__title {
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
@@ -1230,7 +1231,8 @@ span.forum-react__btn {
   color: var(--color-text-muted);
 }
 
-.forum-overview__title {
+.forum-overview__title,
+.forum-recent__title {
   padding: 14px 20px 12px;
   color: var(--gold-500);
 }
@@ -1332,6 +1334,97 @@ span.forum-react__btn {
   font-size: 14px;
 }
 
+.forum-recent {
+  margin-top: 20px;
+  padding: 0;
+}
+
+.forum-recent__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.forum-recent__item,
+.forum-recent__empty {
+  border-top: 1px solid var(--color-line);
+}
+
+.forum-recent__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+  padding: 14px 20px 16px;
+}
+
+.forum-recent__item:hover {
+  background: rgb(255 255 255 / 0.025);
+}
+
+.forum-recent__item > .forum-avatar {
+  width: 36px;
+  height: 36px;
+  margin-top: 1px;
+  font-size: 14px;
+}
+
+.forum-recent__main {
+  min-width: 0;
+}
+
+.forum-recent__topic {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--gold-300);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.forum-recent__topic:hover,
+.forum-recent__topic:focus-visible,
+.forum-recent__meta a:hover,
+.forum-recent__meta a:focus-visible {
+  color: var(--gold-100);
+}
+
+.forum-recent__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-top: 4px;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.forum-recent__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.forum-recent__meta a {
+  color: var(--gold-300);
+  font-weight: 600;
+}
+
+.forum-recent__empty {
+  margin: 0;
+  padding: 14px 20px 18px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
 @media (min-width: 640px) {
   .forum-overview__meta {
     grid-template-columns: 1fr 1fr;
@@ -1395,7 +1488,10 @@ span.forum-react__btn {
   .forum-overview__title,
   .forum-overview__meta > div,
   .forum-overview__people,
-  .forum-overview__empty {
+  .forum-overview__empty,
+  .forum-recent__title,
+  .forum-recent__item,
+  .forum-recent__empty {
     padding-right: 14px;
     padding-left: 14px;
   }

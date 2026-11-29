@@ -20,6 +20,8 @@ export const forumLimits = {
   titleMax: 120,
   bodyMax: 5_000,
   pageSize: 20,
+  /** Сколько последних сообщений показывать на главной форума. */
+  recentPosts: 5,
   searchMin: 2,
   searchMax: 80,
   searchLimit: 30,
@@ -95,8 +97,25 @@ export interface ForumStats {
   names: string[]
 }
 
+/** Сообщение в блоке «Последние сообщения» на главной. */
+export interface ForumRecentPost {
+  id: number
+  topicId: number
+  topicTitle: string
+  slug: ForumCategorySlug
+  author: string
+  /** Адрес аватара или null. */
+  avatar: string | null
+  createdAt: number
+  /** Страница темы, на которой лежит сообщение. */
+  page: number
+  /** Начало текста без разметки. */
+  excerpt: string
+}
+
 export interface ForumIndex {
   categories: ForumCategorySummary[]
+  recent: ForumRecentPost[]
   stats: ForumStats
 }
 

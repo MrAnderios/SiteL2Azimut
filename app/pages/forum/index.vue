@@ -53,6 +53,7 @@ const { data, error, pending, refresh } = useFetch<ForumIndex>('/api/forum', {
           />
           <template v-else-if="data">
             <ForumBoard :categories="data.categories" />
+            <ForumRecent :posts="data.recent" />
             <ForumOverview :stats="data.stats" />
           </template>
         </template>

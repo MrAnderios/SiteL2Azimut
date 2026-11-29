@@ -415,6 +415,8 @@ const ru = {
     topic: 'Тема',
     topicsShort: 'Темы',
     postsShort: 'Сообщения',
+    recentTitle: 'Последние сообщения',
+    recentEmpty: 'Пока нет сообщений.',
     statsTitle: 'О форуме',
     membersShort: 'Участники',
     membersTitle: 'Участники',

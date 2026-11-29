@@ -414,6 +414,8 @@ const en: Messages = {
     topic: 'Topic',
     topicsShort: 'Topics',
     postsShort: 'Posts',
+    recentTitle: 'Latest posts',
+    recentEmpty: 'No posts yet.',
     statsTitle: 'About the forum',
     membersShort: 'Members',
     membersTitle: 'Members',

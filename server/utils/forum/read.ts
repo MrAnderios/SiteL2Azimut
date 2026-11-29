@@ -99,9 +99,32 @@ export async function forumOwnPosts(masterId: number, page: number, staff: boole
   }
 }
 
+/** Начало текста для списка на главной. Разметка в строку не попадает. */
+function forumExcerpt(body: string): string {
+  const max = 160
+  const text = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`\n]*)`/g, '$1')
+    .replace(/!\[[^\]]*]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)]\([^)]*\)/g, '$1')
+    .replace(/<[^>\n]{0,200}>/g, ' ')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/^[-*+]\s+/gm, '')
+    .replace(/^\d+\.\s+/gm, '')
+    .replace(/[*_~]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  const space = cut.lastIndexOf(' ')
+  const short = space > 40 ? cut.slice(0, space) : cut
+  return `${short.trimEnd()}…`
+}
+
 export async function forumIndex(): Promise<ForumIndex> {
   const db = cmsDb()
-  const [counts, latest, members, activeRow] = await Promise.all([
+  const [counts, latest, members, activeRow, recentRows] = await Promise.all([
     rows<{ category: string, topics: number, posts: number, lastPostAt: number }>(db, `
       SELECT category,
              COUNT(*) AS topics,
@@ -135,6 +158,35 @@ export async function forumIndex(): Promise<ForumIndex> {
       ORDER BY posts DESC, MAX(p.created_at) DESC
       LIMIT 1
     `),
+    rows<{
+      id: number
+      topicId: number
+      topicTitle: string
+      slug: string
+      author: string
+      avatar: string
+      avatarAt: number
+      body: string
+      createdAt: number
+      ordinal: number
+    }>(db, `
+      SELECT p.id, p.topic_id AS topicId, t.title AS topicTitle, t.category AS slug,
+             a.name AS author, a.avatar, a.avatar_at AS avatarAt,
+             p.body, p.created_at AS createdAt,
+             (
+               SELECT COUNT(*)
+               FROM forum_posts earlier
+               WHERE earlier.topic_id = p.topic_id
+                 AND earlier.id <= p.id
+                 AND earlier.hidden = 0
+             ) AS ordinal
+      FROM forum_posts p
+      JOIN forum_topics t ON t.id = p.topic_id
+      JOIN forum_profiles a ON a.master_id = p.author_id
+      WHERE p.hidden = 0
+      ORDER BY p.id DESC
+      LIMIT ?
+    `, [forumLimits.recentPosts]),
   ])
   const bySlug = new Map(counts.map(c => [c.category, c]))
   const lastBySlug = new Map<string, { id: number, title: string, author: string }>()
@@ -161,8 +213,24 @@ export async function forumIndex(): Promise<ForumIndex> {
   const active: ForumActiveMember | null = activeRow
     ? { name: activeRow.name, posts: Number(activeRow.posts) }
     : null
+  const recent = recentRows.flatMap((post) => {
+    const slug = forumCategory(post.slug)?.slug
+    if (!slug) return []
+    return [{
+      id: Number(post.id),
+      topicId: Number(post.topicId),
+      topicTitle: post.topicTitle,
+      slug,
+      author: post.author,
+      avatar: forumAvatarUrl(post.author, post.avatar, Number(post.avatarAt)),
+      createdAt: Number(post.createdAt),
+      page: Math.max(1, Math.ceil(Number(post.ordinal) / forumLimits.pageSize)),
+      excerpt: forumExcerpt(post.body),
+    }]
+  })
   return {
     categories,
+    recent,
     stats: {
       topics: categories.reduce((sum, c) => sum + c.topics, 0),
       posts: categories.reduce((sum, c) => sum + c.posts, 0),
