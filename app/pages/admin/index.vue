@@ -11,6 +11,14 @@ const search = ref('')
 const query = ref<Record<string, string>>({})
 const { data, refresh } = await useCabinetFetch<AdminDashboard>('/api/admin/dashboard', { query })
 
+const masterModalOpen = ref(false)
+const masterModalId = ref<number | null>(null)
+
+function openMasterModal(id: number) {
+  masterModalId.value = id
+  masterModalOpen.value = true
+}
+
 let searchTimer: ReturnType<typeof setTimeout> | undefined
 watch(search, (q) => {
   clearTimeout(searchTimer)
@@ -192,7 +200,9 @@ async function processPayment(p: AdminPayment, action: 'confirm' | 'cancel') {
                 <td colspan="4" class="cab-empty-row">{{ t.admin.noMasters }}</td>
               </tr>
               <tr v-for="m in data?.masters" :key="m.id">
-                <td>{{ m.id }}</td>
+                <td>
+                  <button type="button" class="cab-admin-pick cab-admin-id" @click="openMasterModal(m.id)">{{ m.id }}</button>
+                </td>
                 <td>
                   <button type="button" class="cab-admin-pick" @click="balance.login = m.login">{{ m.login }}</button>
                 </td>
@@ -272,6 +282,8 @@ async function processPayment(p: AdminPayment, action: 'confirm' | 'cancel') {
         </table>
       </div>
     </section>
+
+    <CabinetAdminMasterModal v-model:open="masterModalOpen" :master-id="masterModalId" />
   </div>
 </template>
 
@@ -319,5 +331,9 @@ async function processPayment(p: AdminPayment, action: 'confirm' | 'cancel') {
 
 .cab-admin-pick:hover {
   text-decoration: underline;
+}
+
+.cab-admin-id {
+  font-variant-numeric: tabular-nums;
 }
 </style>

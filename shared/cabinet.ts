@@ -307,6 +307,42 @@ export interface AdminDashboard {
   visits: VisitReport
 }
 
+export interface AdminGameAccountInfo {
+  login: string
+  lastAccess: number
+  lastIp: string
+}
+
+export interface AdminMasterForum {
+  name: string
+  banned: boolean
+  createdAt: number
+}
+
+export interface AdminMasterReferrals {
+  code: string | null
+  referredBy: string | null
+  invites: { login: string, createdAt: number }[]
+  earnings: number
+  log: ReferralLogEntry[]
+}
+
+/** Полная карточка мастера для модального окна в админке */
+export interface AdminMasterDetails {
+  id: number
+  login: string
+  email: string
+  coins: number
+  createdAt: number
+  regIp: string
+  forum: AdminMasterForum | null
+  gameAccounts: AdminGameAccountInfo[]
+  accounts: GameAccount[]
+  payments: AdminPayment[]
+  operations: AdminLogEntry[]
+  referrals: AdminMasterReferrals
+}
+
 /** Ключи наборов предметов, которые получает приглашённый игрок */
 export const referralRewardKeys = ['starter', 'player_prof1', 'player_prof2', 'player_prof3', 'player_noble'] as const
 export type ReferralRewardKey = typeof referralRewardKeys[number]
