@@ -4,8 +4,8 @@ import type { Messages } from './ru'
 const en: Messages = {
   meta: {
     title: 'Azimut — Lineage 2 Epilogue',
-    pageTitle: 'Azimut — Lineage 2 Epilogue x2 server | Launch Nov 27, 2026',
-    description: 'Azimut is a classic Lineage 2 Epilogue x2 server with thoughtful improvements, stable performance and a fair economy. Open beta on Nov 20, launch on Nov 27, 2026.',
+    pageTitle: 'Azimut — Lineage 2 Epilogue x7 server | Launch Dec 11, 2026',
+    description: 'Azimut is a classic Lineage 2 Epilogue x7 server with thoughtful improvements, stable performance and a fair economy. Open beta on Nov 20, launch on Dec 11, 2026.',
     ogImageAlt: 'Azimut logo over a knight in golden armor',
   },
 
@@ -47,7 +47,7 @@ const en: Messages = {
     launch: 'Launch',
     scrollAria: 'Scroll to rates',
     obtLabel: 'Nov 20, 2026, 19:00',
-    launchLabel: 'Nov 27, 2026, 19:00',
+    launchLabel: 'Dec 11, 2026, 19:00',
   },
 
   countdown: {
@@ -277,7 +277,7 @@ const en: Messages = {
 
   stats: {
     pageTitle: 'Azimut server statistics — online, top players and clans, castles and heroes',
-    description: 'Azimut (Lineage 2 Epilogue x2) server status, players online, top characters by level, PvP and PK, top clans, castle owners and heroes.',
+    description: 'Azimut (Lineage 2 Epilogue x7) server status, players online, top characters by level, PvP and PK, top clans, castle owners and heroes.',
     eyebrow: 'Azimut',
     title: 'Server statistics',
     server: 'Server',

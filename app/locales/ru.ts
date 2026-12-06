@@ -3,8 +3,8 @@
 const ru = {
   meta: {
     title: 'Azimut — Lineage 2 Epilogue',
-    pageTitle: 'Azimut — сервер Lineage 2 Epilogue x2 | Старт 27.11.2026',
-    description: 'Azimut — классический сервер Lineage 2 Epilogue x2 с продуманными улучшениями, стабильной работой и честной экономикой. ОБТ 20.11.2026, старт 27.11.2026.',
+    pageTitle: 'Azimut — сервер Lineage 2 Epilogue x7 | Старт 11.12.2026',
+    description: 'Azimut — классический сервер Lineage 2 Epilogue x7 с продуманными улучшениями, стабильной работой и честной экономикой. ОБТ 20.11.2026, старт 11.12.2026.',
     ogImageAlt: 'Логотип Azimut на фоне рыцаря в золотых доспехах',
   },
 
@@ -46,7 +46,7 @@ const ru = {
     launch: 'Старт',
     scrollAria: 'Прокрутить к рейтам',
     obtLabel: '20.11.2026 19:00',
-    launchLabel: '27.11.2026 19:00',
+    launchLabel: '11.12.2026 19:00',
   },
 
   countdown: {
@@ -277,7 +277,7 @@ const ru = {
 
   stats: {
     pageTitle: 'Статистика сервера Azimut — онлайн, топ игроков и кланов, замки и герои',
-    description: 'Статус сервера Azimut (Lineage 2 Epilogue x2), игроки онлайн, топ персонажей по уровню, PvP и PK, топ кланов, владельцы замков и герои сервера.',
+    description: 'Статус сервера Azimut (Lineage 2 Epilogue x7), игроки онлайн, топ персонажей по уровню, PvP и PK, топ кланов, владельцы замков и герои сервера.',
     eyebrow: 'Azimut',
     title: 'Статистика сервера',
     server: 'Сервер',

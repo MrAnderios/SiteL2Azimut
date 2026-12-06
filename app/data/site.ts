@@ -36,7 +36,7 @@ export const socials = [
 
 // Основной старт сервера — к нему идёт обратный отсчёт в hero.
 // Подписи дат для каждого языка — в locales (hero.launchLabel / hero.obtLabel).
-export const launch = { date: '2026-11-27T19:00:00+03:00' }
+export const launch = { date: '2026-12-11T19:00:00+03:00' }
 
 // Открытый бета-тест
 export const obt = { date: '2026-11-20T19:00:00+03:00' }
@@ -48,11 +48,11 @@ export interface Rate {
 }
 
 export const rates: Rate[] = [
-  { label: 'XP / SP', value: 'x2', image: '/images/rates/xp-sp.jpg' },
-  { label: 'Adena', value: 'x2', image: '/images/rates/adena.jpg' },
-  { label: 'Drop', value: 'x2', image: '/images/rates/drop.jpg' },
-  { label: 'Spoil', value: 'x3', image: '/images/rates/spoil.jpg' },
-  { label: 'Raid Boss', value: 'x5', image: '/images/rates/raid-boss.jpg' },
+  { label: 'XP / SP', value: 'x7', image: '/images/rates/xp-sp.jpg' },
+  { label: 'Adena', value: 'x7', image: '/images/rates/adena.jpg' },
+  { label: 'Drop', value: 'x7', image: '/images/rates/drop.jpg' },
+  { label: 'Spoil', value: 'x7', image: '/images/rates/spoil.jpg' },
+  { label: 'Raid Boss', value: 'x10', image: '/images/rates/raid-boss.jpg' },
 ]
 
 export const bonuses: { key: keyof Messages['bonuses']['items'], icon: IconName }[] = [
