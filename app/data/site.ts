@@ -75,7 +75,17 @@ export const startSteps: { key: keyof Messages['start']['steps'], image: string,
 
 // Баннеры рейтингов/топов серверов. Если у баннера есть labelKey — подпись берётся из locales.
 // primary: true — основные рейтинги, выводятся первым рядом.
-export const banners: { label: string, labelKey?: keyof Messages['community']['banners'], href: string, image: string, primary?: boolean }[] = [
+export const banners: {
+  label: string
+  labelKey?: keyof Messages['community']['banners']
+  href: string
+  image: string
+  image2x?: string
+  /** Картинка для английской версии, если на кнопке есть текст. */
+  imageEn?: string
+  imageEn2x?: string
+  primary?: boolean
+}[] = [
   { label: 'L2Pick', href: 'https://l2pick.com/', image: '/images/banners/l2pick.webp', primary: true },
   { label: 'L2-TOP', href: 'https://l2-top.com', image: '/images/banners/l2-top.gif', primary: true },
   { label: 'New-Lineage', href: 'https://new-lineage.ru', image: '/images/banners/new-lineage.gif', primary: true },
@@ -84,7 +94,15 @@ export const banners: { label: string, labelKey?: keyof Messages['community']['b
   { label: 'L2Hop', href: 'https://l2hop.com/', image: '/images/banners/l2hop.jpg' },
   { label: 'L2Argument', href: 'https://l2argument.ru', image: '/images/banners/l2argument.jpg' },
   { label: 'L2Spot', href: 'https://l2spot.com/', image: '/images/banners/l2spot.png' },
-  { label: 'L2Vote', href: 'https://t.me/L2Vote_bot?start=388', image: '/images/banners/l2vote.png' },
+  {
+    label: 'L2Vote',
+    labelKey: 'l2vote',
+    href: 'https://l2vote.com/server/3833830-l2azimut-com-2',
+    image: '/images/banners/l2vote.png',
+    image2x: '/images/banners/l2vote-2x.png',
+    imageEn: '/images/banners/l2vote-en.png',
+    imageEn2x: '/images/banners/l2vote-en-2x.png',
+  },
   { label: 'L2Links', href: 'https://l2links.com', image: '/images/banners/l2links.png' },
 ]
 

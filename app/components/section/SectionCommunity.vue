@@ -3,9 +3,23 @@ import { banners, links } from '~/data/site'
 
 const t = useContent()
 const cabinetEnabled = useCabinetEnabled()
+const { locale } = useI18n()
 
 // Первый ряд — основные рейтинги, второй — остальные.
 const bannerRows = [banners.filter(b => b.primary), banners.filter(b => !b.primary)]
+
+function bannerLabel(banner: (typeof banners)[number]) {
+  return banner.labelKey ? t.value.community.banners[banner.labelKey] : banner.label
+}
+
+function bannerImage(banner: (typeof banners)[number]) {
+  return locale.value === 'en' && banner.imageEn ? banner.imageEn : banner.image
+}
+
+function bannerSrcset(banner: (typeof banners)[number]) {
+  const image2x = locale.value === 'en' && banner.imageEn2x ? banner.imageEn2x : banner.image2x
+  return image2x ? `${image2x} 2x` : undefined
+}
 </script>
 
 <template>
@@ -26,8 +40,15 @@ const bannerRows = [banners.filter(b => b.primary), banners.filter(b => !b.prima
       <div v-reveal="120" class="community__banners" role="group" :aria-label="t.community.bannersAria">
         <ul v-for="(row, i) in bannerRows" :key="i" class="community__banner-row">
           <li v-for="banner in row" :key="banner.href">
-            <a :href="banner.href" target="_blank" rel="noopener" :title="banner.labelKey ? t.community.banners[banner.labelKey] : banner.label">
-              <img :src="banner.image" :alt="banner.labelKey ? t.community.banners[banner.labelKey] : banner.label" loading="lazy">
+            <a :href="banner.href" target="_blank" rel="noopener" :title="bannerLabel(banner)">
+              <img
+                :src="bannerImage(banner)"
+                :srcset="bannerSrcset(banner)"
+                :alt="bannerLabel(banner)"
+                :width="banner.image2x ? 88 : undefined"
+                :height="banner.image2x ? 31 : undefined"
+                loading="lazy"
+              >
             </a>
           </li>
         </ul>

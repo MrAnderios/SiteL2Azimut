@@ -389,6 +389,7 @@ const ru = {
     bannersAria: 'Мы в рейтингах серверов',
     banners: {
       l2servera: 'Новые сервера Lineage 2',
+      l2vote: 'Голосовать за L2AZIMUT.COM на L2Vote',
     },
   },
 

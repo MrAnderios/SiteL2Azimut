@@ -388,6 +388,7 @@ const en: Messages = {
     bannersAria: 'Azimut in server rankings',
     banners: {
       l2servera: 'New Lineage 2 servers',
+      l2vote: 'Vote for L2AZIMUT.COM on L2Vote',
     },
   },
 
